@@ -14,6 +14,12 @@
 - `npm install` fetched Electron's package but not its program; `node node_modules/electron/install.js` then did.
 - Not repeated for this handoff: the window test and the Windows helper build.
 
+## Checked for 1.4.2, on Linux
+
+- `npm test`: 127 right, 0 wrong. The window test passes on the packaged Linux build.
+- Under Wine, the Windows installer installs and uninstalls cleanly. The packaged program, run without its window, saves the same files as Linux for a module, a packed module and a CD image, and "Run the game" finishes.
+- The window stays blank under Wine 9. So does plain Electron 45.8.2 without our code, so this says nothing about real Windows.
+
 ## Not proven
 
 - **The Windows build has never been started on a real PC.** This is the first thing to try.
