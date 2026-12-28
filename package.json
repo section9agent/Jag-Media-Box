@@ -1,0 +1,21 @@
+{
+  "name": "jag-media-box",
+  "productName": "Jag Media Box",
+  "version": "1.4.2",
+  "description": "Finds and saves the music, and the videos, in Atari Jaguar cartridges and Jaguar CD images",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "main": "app/main.mjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/run.mjs",
+    "find": "node engine/cli.mjs",
+    "package": "node tools/package.mjs"
+  },
+  "devDependencies": {
+    "@electron/get": "^5.1.1",
+    "electron": "45.8.2",
+    "extract-zip": "^2.0.1",
+    "resedit": "^3.1.1"
+  }
+}

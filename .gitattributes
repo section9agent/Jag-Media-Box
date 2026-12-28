@@ -1,0 +1,3 @@
+bin/**/jagcore binary
+*.exe binary
+*.sh text eol=lf

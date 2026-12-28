@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Jag Media Box</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src blob:">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header>
+  <h1>Jag Media Box</h1>
+  <span id="game"></span>
+  <nav><button id="open">Open…</button><button id="run" disabled>Run the game</button><button id="play-game" disabled>Play it myself</button><button id="settings">Settings</button></nav>
+</header>
+<main>
+  <section id="empty">
+    <div id="sun" aria-hidden="true"></div><div id="grid" aria-hidden="true"></div>
+    <div id="drop"><h2>Drop a Jaguar game here</h2><p>Cartridge dumps (.j64, .rom, .zip) and Jaguar CD images (.cue, .cdi, .chd, .ccd, .mds, .nrg).</p><button id="open2" class="main">Choose a file</button><p id="fail" role="alert"></p></div>
+  </section>
+  <section id="result" hidden>
+    <div id="left">
+      <div id="warn"></div>
+      <div id="bar"><label><input type="checkbox" id="all"> <span id="count"></span></label><span class="grow"></span><button id="save" class="main">Save</button></div>
+      <ul id="list" role="listbox" aria-label="Music found" tabindex="0"></ul>
+      <div id="none" hidden></div>
+    </div>
+    <aside id="info"></aside>
+  </section>
+</main>
+<footer id="player" hidden>
+  <button id="pp" class="main" aria-label="Play">▶</button>
+  <div id="now"><b id="pt"></b><span id="ps"></span></div>
+  <canvas id="wave" height="56" tabindex="0" aria-label="Position in the music"></canvas>
+  <span id="time"></span>
+  <label id="vol">Volume <input type="range" id="gain" min="0" max="1" step="0.01" value="0.8"></label>
+</footer>
+<div id="busy" hidden><div><p id="busy-text"></p><progress id="busy-bar"></progress><p id="busy-sub"></p><button id="busy-stop" hidden>Stop</button></div></div>
+<dialog id="dlg-run"><h2>Run the game</h2>
+  <p>Some games keep their music packed until they need it. This starts the game in a built-in emulator, presses a few buttons, searches its memory for unpacked music and records what it plays.</p>
+  <label>For how long <select id="run-secs"><option value="45">45 seconds of play</option><option value="90" selected>A minute and a half</option><option value="240">4 minutes</option><option value="600">10 minutes</option></select></label>
+  <label class="check"><input type="checkbox" id="run-press" checked> Press buttons to get past the title screen</label>
+  <div class="row"><button data-close>Cancel</button><button id="run-go" class="main">Run it</button></div></dialog>
+<dialog id="dlg-set"><h2>Settings</h2>
+  <fieldset><legend>When saving</legend>
+    <label class="check"><input type="checkbox" id="set-orig"> The original file, exactly as the game stores it</label>
+    <label class="check"><input type="checkbox" id="set-wav"> A WAV you can play anywhere</label>
+    <label class="check"><input type="checkbox" id="set-parts"> Loose parts, like instrument samples</label>
+    <label class="check"><input type="checkbox" id="set-video"> Videos as MP4 files, with their sound</label></fieldset>
+  <fieldset><legend>Console BIOS</legend><p>Optional. A few games won't start without it, and it is Atari's, so it isn't included. If you have a dump from your own console, point to it here.</p>
+    <div class="row left"><button id="bios-pick">Choose file…</button><button id="bios-clear">Remove</button><span id="bios-name"></span></div></fieldset>
+  <p class="fine">Free software under the GPL, version 3. The emulator inside is Virtual Jaguar, and tracker music is played by libopenmpt. See the licences folder.</p>
+  <div class="row"><button data-close class="main">Done</button></div></dialog>
+<dialog id="dlg-done"><h2 id="done-title"></h2><p id="done-text"></p><ul id="done-bad"></ul><div class="row"><button id="done-show">Show folder</button><button data-close class="main">Close</button></div></dialog>
+<dialog id="dlg-live"><div id="live">
+  <canvas id="screen" width="320" height="240"></canvas>
+  <div id="pad"><p id="live-state"></p>
+    <button id="rec" class="main">Record</button><button id="grab">Find music in memory</button><button id="l-reset">Restart game</button><button id="l-quit">Back to the list</button>
+    <table><tbody><tr><th>Arrows</th><td>Move</td></tr><tr><th>Z X C</th><td>A B C</td></tr><tr><th>Enter</th><td>Option</td></tr><tr><th>P</th><td>Pause</td></tr><tr><th>0 to 6</th><td>Number pad</td></tr></tbody></table>
+    <p class="fine">Turn sound effects off in the game's options if it lets you. Then what you record is only the music.</p><p id="live-msg" role="status"></p></div>
+</div></dialog>
+<script type="module" src="ui.js"></script>
+</body></html>

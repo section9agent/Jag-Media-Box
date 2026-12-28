@@ -1,0 +1,10 @@
+node_modules/
+native/obj/
+dist/
+*.j64
+*.jag
+*.rom
+*.cdi
+*.cue
+*.chd
+*.iso
